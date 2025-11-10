@@ -308,7 +308,7 @@
                     features: [
                         {
                             title: "Portal do Cliente",
-                            description: "Acompanhamento de consumo e demandas através de portal dedicado",
+                            description: "Portal Darede DSM",
                             essential: true,
                             pro: true,
                             ultimate: true
@@ -336,24 +336,31 @@
                         },
                         {
                             title: "Valor Hora",
-                            description: "Valor da hora técnica dentro do pool contratado",
+                            description: "Valor da hora bilhetada dentro do pool contratado",
                             essential: "R$ 275,00",
                             pro: "R$ 370,00",
                             ultimate: "R$ 500,00"
                         },
                         {
                             title: "Hora Excedente",
-                            description: "Valor da hora técnica que exceder o pool contratado",
+                            description: "Valor da hora bilhetada que exceder o pool contratado",
                             essential: "R$ 550,00",
                             pro: "R$ 518,00",
                             ultimate: "R$ 500,00"
                         },
                         {
                             title: "Atendimento 24x7",
-                            description: "Suporte disponível 24 horas por dia, 7 dias por semana",
+                            description: "Disponibilidade de atendimento em regime 24x7",
                             essential: false,
                             pro: true,
                             ultimate: true
+                        },
+                        {
+                            title: "Fator multiplicador",
+                            description: "Multiplicador aplicado sobre o consumo de horas, quando em horário 24x7, aplicável tanto para horas contratadas quanto excedentes",
+                            essential: "Não disponível",
+                            pro: "1.4x",
+                            ultimate: "1.0x"
                         },
                         {
                             title: "Acúmulo de Horas",
@@ -364,10 +371,31 @@
                         },
                         {
                             title: "Uso Estendido das Horas Residuais",
-                            description: "Prazo para uso das horas acumuladas em fim de contrato (modo reativo)",
+                            description: "Prazo para uso das horas acumuladas em fim de contrato",
                             essential: false,
                             pro: "1 Mês",
                             ultimate: "3 Meses"
+                        },
+                        {
+                            title: "Especialista AWS",
+                            description: "Acesso a especialistas certificados AWS",
+                            essential: true,
+                            pro: true,  
+                            ultimate: true
+                        },
+                        {
+                            title: "Especialista S.O.",
+                            description: "Acesso a especialistas Windows e Linux",
+                            essential: true,
+                            pro: true,  
+                            ultimate: true
+                        },
+                        {
+                            title: "Especialista DevOps",
+                            description: "Acesso a especialistas DevOps",
+                            essential: true,
+                            pro: true,  
+                            ultimate: true
                         },
                         {
                             title: "Especialistas DBA",
@@ -383,7 +411,7 @@
                     features: [
                         {
                             title: "Setup de Alarmes",
-                            description: "Configuração de alarmes de infra com regras de detecção consolidadas (Network, CPU, Disco read/write, Status Check) configurados no CloudWatch ou Zabbix",
+                            description: "Configuração de alarmes de infra com regras de detecção consolidadas (Network, CPU, Disco read/write, Status Check) configurados no CloudWatch",
                             essential: "Sim (consome do Pool)",
                             pro: "Sim (consome do Pool)",
                             ultimate: "Sim - Incluso"
@@ -397,14 +425,14 @@
                         },
                         {
                             title: "Setup de Unidades Monitoráveis",
-                            description: "Setup inicial no caso do combo CaaS + Monitoração",
+                            description: "Setup inicial na aquisição do CaaS junto com Monitoração",
                             essential: false,
                             pro: false,
                             ultimate: "Incluso na contratação do Monitoração Essential"
                         },
                         {
                             title: "Unidades Monitoráveis",
-                            description: "Recursos de monitoração avançada da infraestrutura",
+                            description: "Unidades Monitoráveis do Produto de Monitoração",
                             essential: false,
                             pro: false,
                             ultimate: "Cobradas conforme Tabela de Unidades Monitoráveis"
@@ -415,18 +443,18 @@
                     title: "Consultoria & TAM",
                     features: [
                         {
-                            title: "Cadência com TAM",
-                            description: "Reuniões periódicas com TAM Darede, com duração de uma hora e periodicidade mensal. Em casos particulares avaliados exclusivamente a critérios da Darede, poderá ocorrer de forma quinzenal ou conforme acordado entre o TAM responsável e o Cliente",
-                            essential: false,
-                            pro: "Sim (consome do Pool)",
-                            ultimate: "Sim (incluso)"
-                        },
-                        {
                             title: "RGI - Relatório Geral de Indicadores",
                             description: "Relatório detalhado com indicadores de performance e consumo da infraestrutura",
                             essential: "Mensal Automatizado",
                             pro: "Mensal, apresentado pelo TAM (consome do Pool)",
                             ultimate: "Mensal (incluso)"
+                        },
+                        {
+                            title: "Cadência mensal com TAM",
+                            description: "Reuniões periódicas com TAM Darede, com duração de uma hora e periodicidade mensal. Em casos particulares avaliados exclusivamente a critérios da Darede, poderá ocorrer de forma quinzenal ou conforme acordado entre o TAM responsável e o Cliente",
+                            essential: false,
+                            pro: "Sim (consome do Pool)",
+                            ultimate: "Sim (incluso)"
                         },
                         {
                             title: "Tactical Business Plan",
@@ -443,7 +471,7 @@
                             ultimate: "Anual - Até 3 Workloads (incluso)"
                         },
                         {
-                            title: "Workshops (Immersion Day)",
+                            title: "Workshops",
                             description: "Workshop técnico personalizado para o seu negócio",
                             essential: false,
                             pro: "Até 1 por ano - Remoto (consome do Pool)",
