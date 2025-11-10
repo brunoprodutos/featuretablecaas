@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparativo de Planos CaaS - Darede</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #11713F 0%, #0C502C 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            padding: 0;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .phase-header {
+            background: linear-gradient(135deg, #11713F 0%, #0C502C 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 15px 20px;
+            text-align: left;
+            border: none;
+        }
+
+        .plan-header {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-bottom: 3px solid;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .plan-header.essential {
+            border-bottom-color: #6c757d;
+            color: #495057;
+        }
+
+        .plan-header.pro {
+            border-bottom-color: #11713F;
+            color: #11713F;
+        }
+
+        .plan-header.ultimate {
+            border-bottom-color: #F1A22D;
+            color: #F1A22D;
+        }
+
+        .feature-row {
+            border-bottom: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .feature-row:hover {
+            background: #f8f9fa;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .feature-name {
+            padding: 15px 20px;
+            font-weight: 600;
+            color: #333;
+            border-right: 1px solid #e9ecef;
+            position: relative;
+            background: white;
+        }
+
+        .info-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background: #6c757d;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 16px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 8px;
+            cursor: help;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .info-icon:hover {
+            background: #11713F;
+            transform: scale(1.1);
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: normal;
+            white-space: nowrap;
+            max-width: 300px;
+            white-space: normal;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #333;
+        }
+
+        .info-icon:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .feature-value {
+            padding: 15px 20px;
+            text-align: center;
+            font-weight: 600;
+            border-right: 1px solid #e9ecef;
+        }
+
+        .feature-value:last-child {
+            border-right: none;
+        }
+
+        .check {
+            color: #11713F;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .cross {
+            color: #dc3545;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .value-text {
+            color: #11713F;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .price-text {
+            color: #F1A22D;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            color: #6c757d;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            color: #11713F;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .comparison-table {
+                font-size: 12px;
+            }
+            
+            .feature-name,
+            .feature-value {
+                padding: 12px 15px;
+            }
+            
+            .tooltip {
+                max-width: 250px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .comparison-table {
+                font-size: 11px;
+            }
+            
+            .feature-name,
+            .feature-value {
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Comparativo de Planos CaaS</h1>
+            <p>Escolha o plano ideal para o gerenciamento da sua infraestrutura cloud</p>
+        </div>
+
+        <div class="table-container">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th class="plan-header" style="width: 40%;">Recursos</th>
+                        <th class="plan-header essential" style="width: 20%;">CaaS Essential 8x5</th>
+                        <th class="plan-header pro" style="width: 20%;">CaaS Pro 24x7</th>
+                        <th class="plan-header ultimate" style="width: 20%;">CaaS Ultimate 24x7</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Conteúdo será gerado dinamicamente pelo JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>Desenvolvido por <span class="logo">Darede</span></p>
+            <p>Especialistas em Cloud as a Service e gerenciamento de infraestrutura</p>
+        </div>
+    </div>
+
+    <script>
+        // Dados organizados dos planos CaaS
+        const caasData = {
+            categories: [
+                {
+                    title: "Plano & Atendimento",
+                    features: [
+                        {
+                            title: "Portal do Cliente",
+                            description: "Acompanhamento de consumo e demandas através de portal dedicado",
+                            essential: true,
+                            pro: true,
+                            ultimate: true
+                        },
+                        {
+                            title: "Abertura de Ticket",
+                            description: "Canais disponíveis para abertura de chamados de suporte",
+                            essential: "Email",
+                            pro: "Email e Telefone",
+                            ultimate: "Multicanais (em breve Whatsapp)"
+                        },
+                        {
+                            title: "Tipo de Atendimento",
+                            description: "Modelo de atendimento oferecido no plano",
+                            essential: "Reativo",
+                            pro: "Proativo",
+                            ultimate: "Proativo"
+                        },
+                        {
+                            title: "Pool de Horas Mínimo",
+                            description: "Quantidade mínima de horas mensais contratadas",
+                            essential: "10 horas",
+                            pro: "20 horas",
+                            ultimate: "30 horas"
+                        },
+                        {
+                            title: "Valor Hora",
+                            description: "Valor da hora técnica dentro do pool contratado",
+                            essential: "R$ 275,00",
+                            pro: "R$ 370,00",
+                            ultimate: "R$ 500,00"
+                        },
+                        {
+                            title: "Hora Excedente",
+                            description: "Valor da hora técnica que exceder o pool contratado",
+                            essential: "R$ 550,00",
+                            pro: "R$ 518,00",
+                            ultimate: "R$ 500,00"
+                        },
+                        {
+                            title: "Atendimento 24x7",
+                            description: "Suporte disponível 24 horas por dia, 7 dias por semana",
+                            essential: false,
+                            pro: true,
+                            ultimate: true
+                        },
+                        {
+                            title: "Acúmulo de Horas",
+                            description: "Possibilidade de acumular horas não utilizadas do pool",
+                            essential: false,
+                            pro: "Bimestral",
+                            ultimate: "Trimestral"
+                        },
+                        {
+                            title: "Uso Estendido das Horas Residuais",
+                            description: "Prazo para uso das horas acumuladas em fim de contrato (modo reativo)",
+                            essential: false,
+                            pro: "1 Mês",
+                            ultimate: "3 Meses"
+                        },
+                        {
+                            title: "Especialistas DBA",
+                            description: "Acesso a especialistas em banco de dados",
+                            essential: false,
+                            pro: true,
+                            ultimate: true
+                        }
+                    ]
+                },
+                {
+                    title: "Monitoramento & Infraestrutura",
+                    features: [
+                        {
+                            title: "Setup de Alarmes",
+                            description: "Configuração de alarmes de infra com regras de detecção consolidadas (Network, CPU, Disco read/write, Status Check) configurados no CloudWatch ou Zabbix",
+                            essential: "Sim (consome do Pool)",
+                            pro: "Sim (consome do Pool)",
+                            ultimate: "Sim - Incluso"
+                        },
+                        {
+                            title: "Tratativa de Alertas de Infra",
+                            description: "Análise, triagem e escalonamento dos alertas recebidos",
+                            essential: false,
+                            pro: "Sim (consome do Pool)",
+                            ultimate: "Sim (consome do Pool)"
+                        },
+                        {
+                            title: "Setup de Unidades Monitoráveis",
+                            description: "Setup inicial no caso do combo CaaS + Monitoração",
+                            essential: false,
+                            pro: false,
+                            ultimate: "Incluso na contratação do Monitoração Essential"
+                        },
+                        {
+                            title: "Unidades Monitoráveis",
+                            description: "Recursos de monitoração avançada da infraestrutura",
+                            essential: false,
+                            pro: false,
+                            ultimate: "Cobradas conforme Tabela de Unidades Monitoráveis"
+                        }
+                    ]
+                },
+                {
+                    title: "Consultoria & TAM",
+                    features: [
+                        {
+                            title: "Cadência com TAM",
+                            description: "Reuniões periódicas com TAM Darede, com duração de uma hora e periodicidade mensal. Em casos particulares avaliados exclusivamente a critérios da Darede, poderá ocorrer de forma quinzenal ou conforme acordado entre o TAM responsável e o Cliente",
+                            essential: false,
+                            pro: "Sim (consome do Pool)",
+                            ultimate: "Sim (incluso)"
+                        },
+                        {
+                            title: "RGI - Relatório Geral de Indicadores",
+                            description: "Relatório detalhado com indicadores de performance e consumo da infraestrutura",
+                            essential: "Mensal Automatizado",
+                            pro: "Mensal, apresentado pelo TAM (consome do Pool)",
+                            ultimate: "Mensal (incluso)"
+                        },
+                        {
+                            title: "Tactical Business Plan",
+                            description: "Revisão das estratégias do negócio e construção de planos dentro do ambiente",
+                            essential: false,
+                            pro: "Anual (consome do Pool)",
+                            ultimate: "Anual (incluso)"
+                        },
+                        {
+                            title: "Well Architected",
+                            description: "Diagnóstico técnico do ambiente focado em encontrar oportunidades de melhoria de acordo com os 5 pilares do framework Well Architected",
+                            essential: false,
+                            pro: "Anual - Até 3 Workloads (consome do Pool)",
+                            ultimate: "Anual - Até 3 Workloads (incluso)"
+                        },
+                        {
+                            title: "Workshops (Immersion Day)",
+                            description: "Workshop técnico personalizado para o seu negócio",
+                            essential: false,
+                            pro: "Até 1 por ano - Remoto (consome do Pool)",
+                            ultimate: "Até 2 por ano - Remoto ou Presencial até 15km (consome do Pool)"
+                        },
+                        {
+                            title: "Atendimento/RDS Consultivo",
+                            description: "Solicitação de atendimento consultivo do TAM",
+                            essential: false,
+                            pro: "Sim (consome do Pool)",
+                            ultimate: "Sim (incluso até 1h/mês)"
+                        },
+                        {
+                            title: "Disponibilidade de TAM",
+                            description: "Technical Account Manager dedicado para sua conta",
+                            essential: false,
+                            pro: true,
+                            ultimate: "TAM consultivo especialista na sua indústria"
+                        },
+                        {
+                            title: "Customer Success",
+                            description: "Acompanhamento estratégico do Customer Success Manager",
+                            essential: false,
+                            pro: "Trimestral",
+                            ultimate: "Mensal"
+                        }
+                    ]
+                },
+                {
+                    title: "SLA - Service Level Agreement",
+                    features: [
+                        {
+                            title: "SLA de Primeira Resposta - Criticidade Alta",
+                            description: "Tempo máximo para primeira resposta em incidentes de alta criticidade",
+                            essential: "20 min",
+                            pro: "15 min",
+                            ultimate: "15 min"
+                        },
+                        {
+                            title: "SLA de Primeira Resposta - Criticidade Baixa e Média",
+                            description: "Tempo máximo para primeira resposta em incidentes de criticidade baixa e média",
+                            essential: "30 min",
+                            pro: "20 min",
+                            ultimate: "15 min"
+                        },
+                        {
+                            title: "SLA de Primeira Resposta - Requisições",
+                            description: "Tempo máximo para primeira resposta em requisições",
+                            essential: "45 min",
+                            pro: "30 min",
+                            ultimate: "20 min"
+                        },
+                        {
+                            title: "SLA de Atualização - Criticidade Alta",
+                            description: "Tempo máximo para atualização em incidentes de alta criticidade",
+                            essential: "2 horas",
+                            pro: "1 hora",
+                            ultimate: "30 minutos"
+                        },
+                        {
+                            title: "SLA de Atualização - Criticidade Média",
+                            description: "Tempo máximo para atualização em incidentes de criticidade média",
+                            essential: "4 horas",
+                            pro: "2 horas",
+                            ultimate: "1 hora"
+                        },
+                        {
+                            title: "SLA de Atualização - Criticidade Baixa",
+                            description: "Tempo máximo para atualização em incidentes de criticidade baixa",
+                            essential: "6 horas",
+                            pro: "4 horas",
+                            ultimate: "2 horas"
+                        },
+                        {
+                            title: "SLA de Atualização - Requisições Alta",
+                            description: "Tempo máximo para atualização em requisições de alta criticidade",
+                            essential: "12 horas úteis",
+                            pro: "8 horas úteis",
+                            ultimate: "6 horas úteis"
+                        },
+                        {
+                            title: "SLA de Atualização - Requisições Baixa",
+                            description: "Tempo máximo para atualização em requisições de criticidade baixa",
+                            essential: "16 horas úteis",
+                            pro: "12 horas úteis",
+                            ultimate: "8 horas úteis"
+                        }
+                    ]
+                }
+            ]
+        };
+        
+        // Função para renderizar o valor da feature
+        function renderFeatureValue(value, planType) {
+            if (value === true) {
+                return '<span class="check">✓</span>';
+            } else if (value === false) {
+                return '<span class="cross">✗</span>';
+            } else if (typeof value === 'string') {
+                // Verifica se é um valor monetário
+                if (value.includes('R$')) {
+                    return `<span class="price-text">${value}</span>`;
+                }
+                return `<span class="value-text">${value}</span>`;
+            }
+            return '';
+        }
+
+        // Função para renderizar a tabela
+        function renderTable() {
+            const tableBody = document.getElementById('tableBody');
+            let html = '';
+
+            caasData.categories.forEach(category => {
+                // Header da categoria
+                html += `
+                    <tr>
+                        <td colspan="4" class="phase-header">${category.title}</td>
+                    </tr>
+                `;
+
+                // Features da categoria
+                category.features.forEach(feature => {
+                    const essentialValue = renderFeatureValue(feature.essential, 'essential');
+                    const proValue = renderFeatureValue(feature.pro, 'pro');
+                    const ultimateValue = renderFeatureValue(feature.ultimate, 'ultimate');
+
+                    html += `
+                        <tr class="feature-row">
+                            <td class="feature-name">
+                                ${feature.title}
+                                <span class="info-icon">i
+                                    <div class="tooltip">${feature.description}</div>
+                                </span>
+                            </td>
+                            <td class="feature-value">${essentialValue}</td>
+                            <td class="feature-value">${proValue}</td>
+                            <td class="feature-value">${ultimateValue}</td>
+                        </tr>
+                    `;
+                });
+            });
+
+            tableBody.innerHTML = html;
+        }
+
+        // Renderizar a tabela quando a página carregar
+        document.addEventListener('DOMContentLoaded', renderTable);
+    </script>
+</body>
+</html>
