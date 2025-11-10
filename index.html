@@ -318,7 +318,7 @@
                             description: "Canais disponíveis para abertura de chamados de suporte",
                             essential: "Email",
                             pro: "Email e Telefone",
-                            ultimate: "Multicanais (em breve Whatsapp)"
+                            ultimate: "Multicanais<br>(em breve Whatsapp)"
                         },
                         {
                             title: "Tipo de Atendimento",
@@ -412,16 +412,16 @@
                         {
                             title: "Setup de Alarmes",
                             description: "Configuração de alarmes de infra com regras de detecção consolidadas (Network, CPU, Disco read/write, Status Check) configurados no CloudWatch",
-                            essential: "Sim (consome do Pool)",
-                            pro: "Sim (consome do Pool)",
-                            ultimate: "Sim - Incluso"
+                            essential: "Sim <br>(consome do Pool)",
+                            pro: "Sim <br>(consome do Pool)",
+                            ultimate: "Sim <br>Incluso"
                         },
                         {
                             title: "Tratativa de Alertas de Infra",
                             description: "Análise, triagem e escalonamento dos alertas recebidos",
                             essential: false,
-                            pro: "Sim (consome do Pool)",
-                            ultimate: "Sim (consome do Pool)"
+                            pro: "Sim <br>(consome do Pool)",
+                            ultimate: "Sim <br>(consome do Pool)"
                         },
                         {
                             title: "Setup de Unidades Monitoráveis",
@@ -446,43 +446,43 @@
                             title: "RGI - Relatório Geral de Indicadores",
                             description: "Relatório detalhado com indicadores de performance e consumo da infraestrutura",
                             essential: "Mensal Automatizado",
-                            pro: "Mensal, apresentado pelo TAM (consome do Pool)",
-                            ultimate: "Mensal (incluso)"
+                            pro: "Mensal, apresentado pelo TAM <br>(consome do Pool)",
+                            ultimate: "Mensal <br>(incluso)"
                         },
                         {
                             title: "Cadência mensal com TAM",
                             description: "Reuniões periódicas com TAM Darede, com duração de uma hora e periodicidade mensal. Em casos particulares avaliados exclusivamente a critérios da Darede, poderá ocorrer de forma quinzenal ou conforme acordado entre o TAM responsável e o Cliente",
                             essential: false,
-                            pro: "Sim (consome do Pool)",
-                            ultimate: "Sim (incluso)"
+                            pro: "Sim <br>(consome do Pool)",
+                            ultimate: "Sim <br>(incluso)"
                         },
                         {
                             title: "Tactical Business Plan",
                             description: "Revisão das estratégias do negócio e construção de planos dentro do ambiente",
                             essential: false,
-                            pro: "Anual (consome do Pool)",
-                            ultimate: "Anual (incluso)"
+                            pro: "Anual <br>(consome do Pool)",
+                            ultimate: "Anual <br>(incluso)"
                         },
                         {
                             title: "Well Architected",
                             description: "Diagnóstico técnico do ambiente focado em encontrar oportunidades de melhoria de acordo com os 5 pilares do framework Well Architected",
                             essential: false,
-                            pro: "Anual - Até 3 Workloads (consome do Pool)",
-                            ultimate: "Anual - Até 3 Workloads (incluso)"
+                            pro: "Anual - Até 3 Workloads <br>(consome do Pool)",
+                            ultimate: "Anual - Até 3 Workloads <br>(incluso)"
                         },
                         {
                             title: "Workshops",
                             description: "Workshop técnico personalizado para o seu negócio",
                             essential: false,
-                            pro: "Até 1 por ano - Remoto (consome do Pool)",
-                            ultimate: "Até 2 por ano - Remoto ou Presencial até 15km (consome do Pool)"
+                            pro: "Até 1 por ano <br> Remoto (consome do Pool)",
+                            ultimate: "Até 2 por ano <br> Remoto ou pres. até 15km <br>(consome do Pool)"
                         },
                         {
                             title: "Atendimento/RDS Consultivo",
                             description: "Solicitação de atendimento consultivo do TAM",
                             essential: false,
-                            pro: "Sim (consome do Pool)",
-                            ultimate: "Sim (incluso até 1h/mês)"
+                            pro: "Sim <br>(consome do Pool)",
+                            ultimate: "Sim <br>(incluso até 1h/mês)"
                         },
                         {
                             title: "Disponibilidade de TAM",
@@ -571,11 +571,23 @@
             } else if (value === false) {
                 return '<span class="cross">✗</span>';
             } else if (typeof value === 'string') {
-                // Verifica se é um valor monetário
-                if (value.includes('R$')) {
-                    return `<span class="price-text">${value}</span>`;
+                // Define a cor baseada no tipo de plano
+                let color = '';
+                switch(planType) {
+                    case 'essential':
+                        color = '#495057';
+                        break;
+                    case 'pro':
+                        color = '#11713F';
+                        break;
+                    case 'ultimate':
+                        color = '#F1A22D';
+                        break;
+                    default:
+                        color = '#333';
                 }
-                return `<span class="value-text">${value}</span>`;
+
+                return `<span style="color: ${color}; font-weight: 700; font-size: 0.95rem;">${value}</span>`;
             }
             return '';
         }
