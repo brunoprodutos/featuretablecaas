@@ -225,6 +225,43 @@
             font-size: 1.1rem;
         }
 
+        .hidden-row {
+            display: none;
+        }
+
+        .toggle-row {
+            background: #f8f9fa;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #11713F;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-row:hover {
+            background: #e9ecef;
+            color: #0C502C;
+        }
+
+        .toggle-cell {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .toggle-icon {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .toggle-row.expanded .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .phase-header.monitoring-header {
+            background: linear-gradient(135deg, #005f73 0%, #0a9396 100%); /* Different color for distinction */
+        }
+
         /* Responsividade */
         @media (max-width: 768px) {
             .header h1 {
@@ -377,51 +414,11 @@
                             ultimate: "3 Meses"
                         },
                         {
-                            title: "Especialista AWS",
-                            description: "Acesso a especialistas certificados AWS",
-                            essential: true,
-                            pro: true,  
-                            ultimate: true
-                        },
-                        {
-                            title: "Especialista S.O.",
-                            description: "Acesso a especialistas Windows e Linux",
-                            essential: true,
-                            pro: true,  
-                            ultimate: true
-                        },
-                        {
-                            title: "Especialista DevOps",
-                            description: "Acesso a especialistas DevOps",
-                            essential: true,
-                            pro: true,  
-                            ultimate: true
-                        },
-                        {
-                            title: "Especialistas DBA",
-                            description: "Acesso a especialistas em banco de dados",
+                            title: "Time de Especialistas Multidisciplinar",
+                            description: "Acesso ilimitado a especialistas certificados em AWS, Sistemas Operacionais (Windows/Linux), DevOps e Banco de Dados (DBA)",
                             essential: true,
                             pro: true,
                             ultimate: true
-                        }
-                    ]
-                },
-                {
-                    title: "Pacote Monitoração 24x7",
-                    features: [
-                        {
-                            title: "Setup de Unidades Monitoráveis",
-                            description: "Setup inicial na aquisição junto com Monitoração",
-                            essential: false,
-                            pro: false,
-                            ultimate: "Incluso na contratação do Monitoração Essential"
-                        },
-                        {
-                            title: "Unidades Monitoráveis",
-                            description: "Unidades Monitoráveis do Produto de Monitoração",
-                            essential: false,
-                            pro: false,
-                            ultimate: "Cobradas conforme Tabela de Unidades Monitoráveis"
                         }
                     ]
                 },
@@ -478,7 +475,7 @@
                             ultimate: "TAM consultivo especialista na sua indústria"
                         },
                         {
-                            title: "Customer Success",
+                            title: "Customer Success*",
                             description: "Acompanhamento estratégico do Customer Success Manager",
                             essential: false,
                             pro: "Trimestral",
@@ -497,6 +494,15 @@
                             ultimate: "15 min"
                         },
                         {
+                            title: "SLA de Atualização - Criticidade Alta",
+                            description: "Tempo máximo para atualização em incidentes de alta criticidade",
+                            essential: "2 horas",
+                            pro: "1 hora",
+                            ultimate: "30 minutos"
+                        }
+                    ],
+                    collapsedFeatures: [
+                        {
                             title: "SLA de Primeira Resposta - Criticidade Baixa e Média",
                             description: "Tempo máximo para primeira resposta em incidentes de criticidade baixa e média",
                             essential: "30 min",
@@ -509,13 +515,6 @@
                             essential: "45 min",
                             pro: "30 min",
                             ultimate: "20 min"
-                        },
-                        {
-                            title: "SLA de Atualização - Criticidade Alta",
-                            description: "Tempo máximo para atualização em incidentes de alta criticidade",
-                            essential: "2 horas",
-                            pro: "1 hora",
-                            ultimate: "30 minutos"
                         },
                         {
                             title: "SLA de Atualização - Criticidade Média",
@@ -544,6 +543,18 @@
                             essential: "16 horas úteis",
                             pro: "12 horas úteis",
                             ultimate: "8 horas úteis"
+                        }
+                    ]
+                },
+                {
+                    title: "Benefícios em Bundles",
+                    features: [
+                        {
+                            title: "Setup de Unidades Monitoráveis",
+                            description: "Setup inicial na aquisição junto com Monitoração",
+                            essential: false,
+                            pro: false,
+                            ultimate: "Incluso em todos os tiers de Monitoração"
                         }
                     ]
                 }
@@ -578,39 +589,85 @@
             return '';
         }
 
+        // Função auxiliar para renderizar linha de feature
+        function renderFeatureRow(feature, extraClass = '') {
+            const essentialValue = renderFeatureValue(feature.essential, 'essential');
+            const proValue = renderFeatureValue(feature.pro, 'pro');
+            const ultimateValue = renderFeatureValue(feature.ultimate, 'ultimate');
+
+            return `
+                <tr class="feature-row ${extraClass}">
+                    <td class="feature-name">
+                        ${feature.title}
+                        <span class="info-icon">i
+                            <div class="tooltip">${feature.description}</div>
+                        </span>
+                    </td>
+                    <td class="feature-value">${essentialValue}</td>
+                    <td class="feature-value">${proValue}</td>
+                    <td class="feature-value">${ultimateValue}</td>
+                </tr>
+            `;
+        }
+
+        // Função para alternar visibilidade de categorias
+        function toggleCategory(categoryId, btnElement) {
+            const rows = document.getElementsByClassName(categoryId);
+            const isExpanded = btnElement.classList.contains('expanded');
+            const textSpan = btnElement.querySelector('.toggle-text');
+            
+            for (let row of rows) {
+                row.style.display = isExpanded ? 'none' : 'table-row';
+            }
+            
+            if (isExpanded) {
+                btnElement.classList.remove('expanded');
+                textSpan.textContent = 'Ver todos os SLAs';
+            } else {
+                btnElement.classList.add('expanded');
+                textSpan.textContent = 'Ver menos SLAs';
+            }
+        }
+
         // Função para renderizar a tabela
         function renderTable() {
             const tableBody = document.getElementById('tableBody');
             let html = '';
 
-            caasData.categories.forEach(category => {
+            caasData.categories.forEach((category, index) => {
                 // Header da categoria
+                const headerClass = category.highlight ? 'phase-header monitoring-header' : 'phase-header';
+                
                 html += `
                     <tr>
-                        <td colspan="4" class="phase-header">${category.title}</td>
+                        <td colspan="4" class="${headerClass}">${category.title}</td>
                     </tr>
                 `;
 
                 // Features da categoria
                 category.features.forEach(feature => {
-                    const essentialValue = renderFeatureValue(feature.essential, 'essential');
-                    const proValue = renderFeatureValue(feature.pro, 'pro');
-                    const ultimateValue = renderFeatureValue(feature.ultimate, 'ultimate');
+                    html += renderFeatureRow(feature);
+                });
 
+                // Features Colapsáveis (se houver)
+                if (category.collapsedFeatures && category.collapsedFeatures.length > 0) {
+                    const categoryId = `cat-${index}`;
+                    
+                    // Renderizar linhas ocultas
+                    category.collapsedFeatures.forEach(feature => {
+                        html += renderFeatureRow(feature, `hidden-row ${categoryId}`);
+                    });
+
+                    // Renderizar Botão de Toggle
                     html += `
-                        <tr class="feature-row">
-                            <td class="feature-name">
-                                ${feature.title}
-                                <span class="info-icon">i
-                                    <div class="tooltip">${feature.description}</div>
-                                </span>
+                        <tr class="toggle-row" onclick="toggleCategory('${categoryId}', this)">
+                            <td colspan="4" class="toggle-cell">
+                                <span class="toggle-text">Ver todos os SLAs</span>
+                                <span class="toggle-icon">▼</span>
                             </td>
-                            <td class="feature-value">${essentialValue}</td>
-                            <td class="feature-value">${proValue}</td>
-                            <td class="feature-value">${ultimateValue}</td>
                         </tr>
                     `;
-                });
+                }
             });
 
             tableBody.innerHTML = html;
